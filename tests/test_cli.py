@@ -108,3 +108,26 @@ def test_replay_promote_and_test(tmp_path, monkeypatch) -> None:
 def test_show_missing_run(tmp_path) -> None:
     result = runner.invoke(app, ["--store", str(tmp_path / "t.sqlite"), "runs", "show", "missing"])
     assert result.exit_code == 1
+
+
+def test_cli_rejects_public_bind() -> None:
+    result = runner.invoke(app, ["serve", "--host", "0.0.0.0"])
+    assert result.exit_code == 1
+    assert "loopback" in result.stderr
+
+
+def test_empty_suite_exit_code(tmp_path) -> None:
+    result = runner.invoke(
+        app,
+        [
+            "test",
+            "--cases-dir",
+            str(tmp_path),
+            "--format",
+            "json",
+            "--provider",
+            "examples.order_lookup.fake:provider",
+        ],
+    )
+    assert result.exit_code == 1
+    assert json.loads(result.stdout)["failed"] == 1

@@ -87,4 +87,5 @@ export type Library = {
   cases: CaseFile[];
   demo: boolean;
   offline: boolean;
+  apiError?: boolean;
 };

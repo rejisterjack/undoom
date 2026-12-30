@@ -58,4 +58,10 @@ def render_junit(report: SuiteReport) -> str:
 
 
 def _attr(value: str) -> str:
+    value = "".join(
+        c
+        if c in "\t\n\r" or " " <= c <= "\ud7ff" or "\ue000" <= c <= "\ufffd" or ord(c) >= 0x10000
+        else "�"
+        for c in value
+    )
     return '"' + escape(value, {'"': "&quot;"}) + '"'

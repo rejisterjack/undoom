@@ -162,6 +162,10 @@ def judge(source: Run, execution: Execution) -> Verdict:
         execution.run.status = RunStatus.failure
         execution.run.failure_reason = source.failure_reason or "tool error recurred"
         return Verdict.still_failing
+    if replay_errors:
+        execution.run.status = RunStatus.error
+        execution.run.failure_reason = f"unexpected tool errors: {sorted(replay_errors)}"
+        return Verdict.error
     if (
         not source.unexpected_tools
         and not source_errors

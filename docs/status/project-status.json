@@ -1,0 +1,127 @@
+[
+  {
+    "feature": "Capture and import versioned trajectories",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/capture/context.py:15",
+      "src/undoom/otel/import_trace.py:21",
+      "tests/test_capture.py:8",
+      "tests/test_otel.py:23"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Import an OpenTelemetry trace"
+  },
+  {
+    "feature": "Check SQLite and PostgreSQL round trips",
+    "phase": "Core",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/store/sqlite.py:17",
+      "src/undoom/store/postgres.py:18",
+      "tests/test_store.py:12",
+      "tests/test_postgres.py:11"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Store"
+  },
+  {
+    "feature": "Distinguish new tool errors from fixes",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/replay/engine.py:70",
+      "src/undoom/replay/cassette.py:11",
+      "tests/test_replay.py:12",
+      "tests/test_suite.py:82"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Replay one change"
+  },
+  {
+    "feature": "Publish atomic regression cases with real assertions",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/suite/promote.py:15",
+      "src/undoom/suite/files.py:37",
+      "tests/test_suite.py:113"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Promote and test"
+  },
+  {
+    "feature": "Fail invalid suites with machine-readable output",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/suite/runner.py:18",
+      "src/undoom/suite/report.py:49",
+      "tests/test_cli.py:14",
+      "tests/test_demo.py:11"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Promote and test"
+  },
+  {
+    "feature": "Constrain the local viewer and demo",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "src/undoom/api.py:49",
+      "src/undoom/cli.py:209",
+      "tests/test_api.py:13"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Local diff UI"
+  },
+  {
+    "feature": "Open exact records and recover from unavailable API",
+    "phase": "Workflow",
+    "status": "✅ Done",
+    "evidence": [
+      "apps/ui/lib/data.ts:8",
+      "apps/ui/app/notice.tsx:3",
+      "apps/ui/app/diff/[id]/page.tsx:11",
+      "apps/ui/e2e/offline.spec.ts:1"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Local diff UI"
+  },
+  {
+    "feature": "Verify read-only demo and local promotion",
+    "phase": "Release",
+    "status": "✅ Done",
+    "evidence": [
+      "apps/ui/playwright.config.ts:13",
+      "apps/ui/e2e/demo.spec.ts:1",
+      "apps/ui/e2e/local.spec.ts:1",
+      ".github/workflows/ci.yml:1"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Local diff UI"
+  },
+  {
+    "feature": "Exercise the wheel and disconnected container",
+    "phase": "Release",
+    "status": "✅ Done",
+    "evidence": [
+      "pyproject.toml:1",
+      "docker/Dockerfile:1",
+      "docker/demo-entrypoint.sh:2"
+    ],
+    "missing": "",
+    "source_doc": "README.md § Offline demo"
+  },
+  {
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "status": "🛑 Broken",
+    "evidence": [
+      "README.md:195",
+      "curl -sS -D - -o /dev/null https://undoom.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED"
+    ],
+    "missing": "The demo returned HTTP 402 DEPLOYMENT_DISABLED. Restore hosting with NEXT_PUBLIC_DEMO=1 and no live traces.",
+    "source_doc": "README.md"
+  }
+]

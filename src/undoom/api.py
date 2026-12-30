@@ -6,11 +6,14 @@ Writes are refused when `demo` is set.
 
 from __future__ import annotations
 
+import re
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from undoom.errors import PromoteError, ReplayError, UndoomError
@@ -40,9 +43,22 @@ class PromoteIn(BaseModel):
 
 def create_app(store: Store, cases_dir: Path, *, demo: bool = False) -> FastAPI:
     application = FastAPI(title="undoom", docs_url=None, redoc_url=None)
+    local_origin = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
+
+    @application.middleware("http")
+    async def local_only(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        origin = request.headers.get("origin")
+        if origin is not None and not re.fullmatch(local_origin, origin):
+            return JSONResponse({"detail": "local browser origin required"}, status_code=403)
+        if request.url.hostname not in {"localhost", "127.0.0.1", "::1"}:
+            return JSONResponse({"detail": "local host required"}, status_code=400)
+        return await call_next(request)
+
     application.add_middleware(
         CORSMiddleware,
-        allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+        allow_origin_regex=local_origin,
         allow_methods=["*"],
         allow_headers=["*"],
     )
@@ -77,7 +93,10 @@ def create_app(store: Store, cases_dir: Path, *, demo: bool = False) -> FastAPI:
 
     @application.get("/api/cases")
     def get_cases() -> dict[str, Any]:
-        cases = load_cases(cases_dir)
+        try:
+            cases = load_cases(cases_dir)
+        except UndoomError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {"cases": [case.model_dump(mode="json") for case in cases]}
 
     @application.post("/api/replay")
@@ -113,7 +132,7 @@ def create_app(store: Store, cases_dir: Path, *, demo: bool = False) -> FastAPI:
             if source is None:
                 raise HTTPException(status_code=404, detail="source run not found")
             case = promote_replay(replay, source, name=body.name, expect_tools=body.expect_tools)
-            path = write_case(case, cases_dir)
+            path = write_case(case, cases_dir, replace=False)
         except HTTPException:
             raise
         except (PromoteError, ReplayError, UndoomError) as exc:

@@ -12,7 +12,9 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   isDev
     ? "connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*"
-    : "connect-src 'self' http://127.0.0.1:* http://localhost:*",
+    : process.env.NEXT_PUBLIC_DEMO === "1"
+      ? "connect-src 'self'"
+      : "connect-src 'self' http://127.0.0.1:* http://localhost:*",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

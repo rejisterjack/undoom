@@ -20,6 +20,8 @@ def promote_replay(
     expect_tools: bool = False,
 ) -> Case:
     validate_name(name)
+    if replay.source_run_id != source.id:
+        raise PromoteError("replay belongs to another source run")
     if replay.verdict != Verdict.fixed:
         verdict = replay.verdict.value if hasattr(replay.verdict, "value") else replay.verdict
         raise PromoteError(f"only a fixed replay can be promoted (verdict={verdict})")
@@ -31,11 +33,17 @@ def promote_replay(
     replay_errors = {
         item.name for item in replay.run.steps if isinstance(item, ToolStep) and item.error
     }
-    absent_errors = [item for item in source_errors if item not in replay_errors]
+    if replay_errors:
+        raise PromoteError("cannot promote a replay with tool errors")
+    absent_errors = source_errors
     absent_tools = list(source.unexpected_tools)
     if not absent_tools and not absent_errors:
         kept = set(tool_names(replay.run))
         absent_tools = [item for item in tool_names(source) if item not in kept]
+    if not absent_tools and not absent_errors and not expect_tools:
+        raise PromoteError(
+            "no failure signature to check, lock the tool sequence with --expect-tools"
+        )
     sequence = tool_names(replay.run) if expect_tools else None
     return Case(
         name=name,

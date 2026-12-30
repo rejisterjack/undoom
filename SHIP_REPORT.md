@@ -1,3 +1,5 @@
+> Historical snapshot. See the [2026-12-30 verification](docs/status/RELEASE_VERIFICATION.md) for the current release decision.
+
 # Ship Readiness Report — Undoom
 
 Testing finished 22 Nov 2026. 40 features passed. Decision: GO.

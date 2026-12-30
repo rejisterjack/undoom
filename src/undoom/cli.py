@@ -177,7 +177,7 @@ def promote_cmd(
             typer.echo(f"source run not found: {replay.source_run_id}", err=True)
             raise typer.Exit(1)
         case = promote_replay(replay, source, name=name, expect_tools=expect_tools)
-        path = write_case(case, cases_dir)
+        path = write_case(case, cases_dir, replace=False)
     except (PromoteError, ReplayError, UndoomError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(1) from exc
@@ -223,6 +223,9 @@ def serve_cmd(
     except ImportError as exc:
         typer.echo("Install the ui extra: pip install 'undoom[ui]'", err=True)
         raise typer.Exit(1) from exc
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        typer.echo("The unauthenticated viewer must bind to loopback.", err=True)
+        raise typer.Exit(1)
     application = create_app(get_config().store(), cases_dir, demo=demo)
     uvicorn.run(application, host=host, port=port)
 

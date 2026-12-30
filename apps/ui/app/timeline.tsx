@@ -12,6 +12,10 @@ export function Timeline({ steps }: { steps: Step[] }) {
                 tools: {step.tool_calls.map((call) => call.name).join(", ") || "none"}
               </div>
               <div>text: {step.response_text ?? "—"}</div>
+              <details>
+                <summary>Messages and tool requests</summary>
+                <pre>{JSON.stringify({ messages: step.messages, tool_calls: step.tool_calls }, null, 2)}</pre>
+              </details>
             </>
           ) : (
             <>

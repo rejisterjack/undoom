@@ -1,11 +1,13 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type Kind = "prompt" | "model" | "tool";
 type PromptSource = "text" | "file";
 
 export function ReplayForm({ runId }: { runId: string }) {
+  const router = useRouter();
   const [kind, setKind] = useState<Kind>("prompt");
   const [promptSource, setPromptSource] = useState<PromptSource>("text");
   const [prompt, setPrompt] = useState("");
@@ -30,7 +32,12 @@ export function ReplayForm({ runId }: { runId: string }) {
       body.tool_name = toolName;
       body.tool_entrypoint = entrypoint;
     }
-    const base = process.env.NEXT_PUBLIC_UNDOOM_API ?? "http://127.0.0.1:8787";
+    if (Object.values(body).some((value) => !value.trim())) {
+      setError("Enter a value for this change.");
+      setPending(false);
+      return;
+    }
+    const base = (process.env.NEXT_PUBLIC_UNDOOM_API ?? "http://127.0.0.1:8787").replace(/\/$/, "");
     try {
       const response = await fetch(`${base}/api/replay`, {
         method: "POST",
@@ -43,7 +50,7 @@ export function ReplayForm({ runId }: { runId: string }) {
         setPending(false);
         return;
       }
-      window.location.assign(`/diff/${payload.id}`);
+      router.push(`/diff/${payload.id}`);
     } catch {
       setError("Could not reach undoom serve");
       setPending(false);
@@ -119,6 +126,7 @@ export function ReplayForm({ runId }: { runId: string }) {
       ) : null}
       {kind === "tool" ? (
         <>
+          <p>Only use a trusted function. It runs with the permissions of the local API.</p>
           <label>
             Tool name
             <input onChange={(event) => setToolName(event.target.value)} required value={toolName} />
@@ -134,7 +142,7 @@ export function ReplayForm({ runId }: { runId: string }) {
           </label>
         </>
       ) : null}
-      {error ? <p className="error">{error}</p> : null}
+      {error ? <p role="alert" className="error">{error}</p> : null}
       <button disabled={pending} type="submit">
         {pending ? "Replaying" : "Replay"}
       </button>

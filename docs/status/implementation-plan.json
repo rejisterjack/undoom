@@ -1,0 +1,222 @@
+[
+  {
+    "id": "undoom-01",
+    "title": "Capture and import versioned trajectories",
+    "phase": "Core",
+    "app": "SDK",
+    "type": "test",
+    "files": [
+      "src/undoom/capture/context.py",
+      "src/undoom/otel/import_trace.py",
+      "tests/test_capture.py",
+      "tests/test_otel.py"
+    ],
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Record and import model calls, tool results and failure signatures using synthetic fixtures.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Capture and import versioned trajectories"
+  },
+  {
+    "id": "undoom-02",
+    "title": "Check SQLite and PostgreSQL round trips",
+    "phase": "Core",
+    "app": "Storage",
+    "type": "test",
+    "files": [
+      "src/undoom/store/sqlite.py",
+      "src/undoom/store/postgres.py",
+      "tests/test_store.py",
+      "tests/test_postgres.py"
+    ],
+    "depends_on": [
+      "undoom-01"
+    ],
+    "acceptance_criteria": [
+      "Read persisted steps and reject incompatible document versions. Exercise Postgres on a disposable database.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Check SQLite and PostgreSQL round trips"
+  },
+  {
+    "id": "undoom-03",
+    "title": "Distinguish new tool errors from fixes",
+    "phase": "Workflow",
+    "app": "Replay",
+    "type": "fix",
+    "files": [
+      "src/undoom/replay/engine.py",
+      "src/undoom/replay/cassette.py",
+      "tests/test_replay.py",
+      "tests/test_suite.py"
+    ],
+    "depends_on": [
+      "undoom-02"
+    ],
+    "acceptance_criteria": [
+      "Replay one change without calling untouched tools. Fail on new execution errors and distinguish cassette divergence.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Distinguish new tool errors from fixes"
+  },
+  {
+    "id": "undoom-04",
+    "title": "Publish atomic regression cases with real assertions",
+    "phase": "Workflow",
+    "app": "Suite",
+    "type": "fix",
+    "files": [
+      "src/undoom/suite/promote.py",
+      "src/undoom/suite/files.py",
+      "tests/test_suite.py"
+    ],
+    "depends_on": [
+      "undoom-03"
+    ],
+    "acceptance_criteria": [
+      "Reject mismatched sources, duplicate promotions and unconstrained cases. Require the tool sequence for a reorder-only fix.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Publish atomic regression cases with real assertions"
+  },
+  {
+    "id": "undoom-05",
+    "title": "Fail invalid suites with machine-readable output",
+    "phase": "Workflow",
+    "app": "CLI",
+    "type": "fix",
+    "files": [
+      "src/undoom/suite/runner.py",
+      "src/undoom/suite/report.py",
+      "tests/test_cli.py",
+      "tests/test_demo.py"
+    ],
+    "depends_on": [
+      "undoom-04"
+    ],
+    "acceptance_criteria": [
+      "Return nonzero for empty, malformed or regressing suites. Produce valid XML for diagnostic control characters.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Fail invalid suites with machine-readable output"
+  },
+  {
+    "id": "undoom-06",
+    "title": "Constrain the local viewer and demo",
+    "phase": "Workflow",
+    "app": "API",
+    "type": "fix",
+    "files": [
+      "src/undoom/api.py",
+      "src/undoom/cli.py",
+      "tests/test_api.py"
+    ],
+    "depends_on": [
+      "undoom-04"
+    ],
+    "acceptance_criteria": [
+      "Reject public bind addresses, foreign origins and demo writes. Report malformed case files without printing captured content.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Constrain the local viewer and demo"
+  },
+  {
+    "id": "undoom-07",
+    "title": "Open exact records and recover from unavailable API",
+    "phase": "Workflow",
+    "app": "Viewer",
+    "type": "fix",
+    "files": [
+      "apps/ui/lib/data.ts",
+      "apps/ui/app/notice.tsx",
+      "apps/ui/app/diff/[id]/page.tsx",
+      "apps/ui/e2e/offline.spec.ts"
+    ],
+    "depends_on": [
+      "undoom-06"
+    ],
+    "acceptance_criteria": [
+      "Resolve old records by ID, preserve dynamic navigation and show an offline state without synthetic fallback.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Open exact records and recover from unavailable API"
+  },
+  {
+    "id": "undoom-08",
+    "title": "Verify read-only demo and local promotion",
+    "phase": "Release",
+    "app": "Viewer",
+    "type": "test",
+    "files": [
+      "apps/ui/playwright.config.ts",
+      "apps/ui/e2e/demo.spec.ts",
+      "apps/ui/e2e/local.spec.ts",
+      ".github/workflows/ci.yml"
+    ],
+    "depends_on": [
+      "undoom-07"
+    ],
+    "acceptance_criteria": [
+      "Build both modes and pass three Chromium journeys against fixtures, loopback API and stopped API.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Verify read-only demo and local promotion"
+  },
+  {
+    "id": "undoom-09",
+    "title": "Exercise the wheel and disconnected container",
+    "phase": "Release",
+    "app": "Packaging",
+    "type": "infra",
+    "files": [
+      "pyproject.toml",
+      "docker/Dockerfile",
+      "docker/demo-entrypoint.sh"
+    ],
+    "depends_on": [
+      "undoom-05",
+      "undoom-08"
+    ],
+    "acceptance_criteria": [
+      "Install an isolated wheel and promote a failing order trace in the network-disabled image.",
+      "Pass `ruff check src tests examples`, `ruff format --check src tests examples`, `mypy src`, `pytest -q`, `uv build` and the viewer checks in RELEASE_VERIFICATION.md."
+    ],
+    "estimate": "M",
+    "source_feature": "Exercise the wheel and disconnected container"
+  },
+  {
+    "id": "undoom-10",
+    "title": "Restore the public site",
+    "phase": "Release",
+    "app": "Hosting",
+    "type": "infra",
+    "files": [
+      "README.md"
+    ],
+    "depends_on": [
+      "undoom-01",
+      "undoom-02",
+      "undoom-03",
+      "undoom-04",
+      "undoom-05",
+      "undoom-06",
+      "undoom-07",
+      "undoom-08",
+      "undoom-09"
+    ],
+    "acceptance_criteria": [
+      "Verify read-only fixture navigation over HTTPS, confirm no writes or local API calls, and check the released wheel in a clean integration environment before announcing availability."
+    ],
+    "estimate": "M",
+    "source_feature": "Restore the public site"
+  }
+]

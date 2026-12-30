@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { loadLibrary } from "@/lib/data";
 
+import { Notice } from "./notice";
 import { Status } from "./status";
 
 export default async function HomePage() {
@@ -14,7 +15,7 @@ export default async function HomePage() {
         A failure is a recorded tool-calling run. Open one, then compare it with the replay that
         changed a single thing.
       </p>
-      {library.runs.length === 0 ? (
+      {library.offline ? null : library.runs.length === 0 ? (
         <p>No runs yet.</p>
       ) : (
         <div className="list">
@@ -30,28 +31,4 @@ export default async function HomePage() {
       )}
     </main>
   );
-}
-
-function Notice({
-  library,
-}: {
-  library: Awaited<ReturnType<typeof loadLibrary>>;
-}) {
-  if (library.demo) {
-    return (
-      <p className="banner">
-        <strong>Synthetic demo.</strong> These traces were generated for the order-lookup story.
-        Nothing here was captured from a production agent.
-      </p>
-    );
-  }
-  if (library.offline) {
-    return (
-      <p className="offline">
-        <strong>API unreachable.</strong> Start <code>undoom serve</code> or build with{" "}
-        <code>NEXT_PUBLIC_DEMO=1</code>.
-      </p>
-    );
-  }
-  return null;
 }

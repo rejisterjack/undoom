@@ -114,7 +114,7 @@ A command that sets more than one of prompt, model, and tool is rejected. The re
 | `fixed` | The failure signature did not recur |
 | `still_failing` | The same unexpected tool or tool error came back |
 | `diverged` | The model called a tool the recording cannot answer |
-| `error` | The provider or the override function could not be loaded |
+| `error` | The provider or override failed, or a new tool error appeared |
 
 Final assistant text is shown for comparison. It is not the pass/fail check.
 
@@ -122,12 +122,14 @@ Final assistant text is shown for comparison. It is not the pass/fail check.
 
 ```bash
 undoom promote <replay-id> --name no-unsolicited-refund
-undoom promote <replay-id> --name no-unsolicited-refund --expect-tools
+undoom promote <replay-id> --name exact-tool-sequence --expect-tools
 undoom test
 undoom test --format junit
 ```
 
-`--expect-tools` also locks the successful tool sequence. The default check is only that the original failure does not recur.
+`--expect-tools` also locks the successful tool sequence. By default the suite checks the original failure signature and rejects new tool errors. When the fix only reorders calls, use `--expect-tools` so the case has a concrete assertion.
+
+Promotions publish a complete JSON file and refuse duplicate names. Choose a fresh slug or explicitly review and retire the previous case. Keep the JSON filename aligned with its case name. Empty or malformed suites and new tool errors fail the test command, including JSON and JUnit runs.
 
 Prompt and tool changes point at files in your repo. `undoom test` reads those paths again, so editing the prompt is what CI evaluates. The case file embeds the tool cassette, which means CI does not need the sqlite history.
 
@@ -183,10 +185,10 @@ pip install 'undoom[ui]'
 undoom serve
 ```
 
-The API listens on `http://127.0.0.1:8787`. From `apps/ui`:
+The API is unauthenticated and restricted to loopback. Only run trusted local projects and browser applications alongside it. Tool and provider entrypoints can execute local code. The API listens on `http://127.0.0.1:8787`. From `apps/ui`:
 
 ```bash
-npm install
+npm ci
 NEXT_PUBLIC_UNDOOM_API=http://127.0.0.1:8787 npm run dev
 ```
 
@@ -213,7 +215,7 @@ uv run mypy src
 uv run pytest
 ```
 
-`UNDOOM_TEST_POSTGRES` opts into the Postgres integration test. The default suite never calls the network.
+`UNDOOM_TEST_POSTGRES` opts into the Postgres integration test. The default suite uses local fixtures. Use a dedicated test database because the PostgreSQL integration test clears traces. The viewer build and Chromium commands are in [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ## CI/CD
 

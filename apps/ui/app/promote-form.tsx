@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function PromoteForm({ replayId }: { replayId: string }) {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [expectTools, setExpectTools] = useState(false);
   const [error, setError] = useState("");
@@ -12,7 +14,7 @@ export function PromoteForm({ replayId }: { replayId: string }) {
     event.preventDefault();
     setPending(true);
     setError("");
-    const base = process.env.NEXT_PUBLIC_UNDOOM_API ?? "http://127.0.0.1:8787";
+    const base = (process.env.NEXT_PUBLIC_UNDOOM_API ?? "http://127.0.0.1:8787").replace(/\/$/, "");
     try {
       const response = await fetch(`${base}/api/promote`, {
         method: "POST",
@@ -29,7 +31,8 @@ export function PromoteForm({ replayId }: { replayId: string }) {
         setPending(false);
         return;
       }
-      window.location.assign("/suite");
+      router.push("/suite");
+      router.refresh();
     } catch {
       setError("Could not reach undoom serve");
       setPending(false);
@@ -58,7 +61,7 @@ export function PromoteForm({ replayId }: { replayId: string }) {
         />
         also lock the successful tool sequence
       </label>
-      {error ? <p className="error">{error}</p> : null}
+      {error ? <p role="alert" className="error">{error}</p> : null}
       <button disabled={pending} type="submit">
         {pending ? "Promoting" : "Promote"}
       </button>

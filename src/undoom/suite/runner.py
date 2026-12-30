@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
+from undoom.errors import UndoomError
 from undoom.models import Case, CaseResult, SuiteReport, ToolStep
 from undoom.replay.cassette import Cassette
 from undoom.replay.changeset import apply_prompt, ensure_changeset, read_prompt
@@ -20,7 +21,14 @@ def run_suite(
     provider: ModelProvider,
     case_name: str | None = None,
 ) -> SuiteReport:
-    cases = load_cases(directory)
+    try:
+        cases = load_cases(directory)
+    except UndoomError as exc:
+        return SuiteReport(cases=[CaseResult(name="suite", status="error", message=str(exc))])
+    if not cases and case_name is None:
+        return SuiteReport(
+            cases=[CaseResult(name="suite", status="error", message="no regression cases found")]
+        )
     if case_name is not None:
         cases = [case for case in cases if case.name == case_name]
         if not cases:
@@ -32,6 +40,13 @@ def run_suite(
 
 def _run_case(case: Case, provider: ModelProvider) -> CaseResult:
     try:
+        expected = case.expectation
+        if (
+            not expected.absent_tools
+            and not expected.absent_tool_errors
+            and expected.required_tool_sequence is None
+        ):
+            return CaseResult(name=case.name, status="error", message="case has no tool assertions")
         ensure_changeset(case.changeset)
         messages = copy.deepcopy(case.messages)
         model = case.model
@@ -76,6 +91,10 @@ def evaluate(case: Case, execution: Execution) -> CaseResult:
                 status="failed",
                 message=f"failure recurred: tool error in {name}",
             )
+    if errors:
+        return CaseResult(
+            name=case.name, status="failed", message=f"unexpected tool errors: {sorted(errors)}"
+        )
     required = case.expectation.required_tool_sequence
     if required is not None and names != required:
         return CaseResult(

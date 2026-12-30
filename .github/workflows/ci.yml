@@ -49,11 +49,29 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Build synthetic demo
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/ui/package-lock.json
+      - name: Check and test the read-only synthetic demo
         working-directory: apps/ui
         env:
           NEXT_PUBLIC_DEMO: "1"
         run: |
-          npm install
+          npm ci
+          npm run lint
+          npm run typecheck
           npm run build
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra ui --no-dev
+      - name: Replay and promote with the offline example provider
+        working-directory: apps/ui
+        env:
+          NEXT_PUBLIC_UNDOOM_API: http://127.0.0.1:18306
+        run: |
+          npm run build
+          npm run test:e2e
+          UNDOOM_UI_OFFLINE=1 npm run test:e2e

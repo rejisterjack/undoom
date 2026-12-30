@@ -252,3 +252,50 @@ button {
     display: grid;
   }
 }
+
+main {
+  overflow-wrap: anywhere;
+}
+
+pre {
+  white-space: pre-wrap;
+  padding: 0.8rem;
+  background: var(--raise);
+}
+
+details {
+  margin-top: 0.6rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--warn);
+}
+
+.columns > *,
+.run > *,
+form > *,
+label > * {
+  min-width: 0;
+}
+
+.choices {
+  flex-wrap: wrap;
+}
+
+.choices label,
+label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 3px;
+}
