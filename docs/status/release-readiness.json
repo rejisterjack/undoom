@@ -1,0 +1,188 @@
+{
+  "product": "undoom",
+  "commit": "2f0fd4b5ea939194c4c2420fd4a0a7a5b1df6b73",
+  "branch": "dev",
+  "date": "2026-12-30",
+  "mode": "all",
+  "platform": "macOS arm64",
+  "local_result": "passed",
+  "release_decision": "hold",
+  "public_probes": [
+    {
+      "url": "https://undoom.rejisterjack.com/",
+      "utc": "2026-12-30T13:21:59+00:00",
+      "http": 402,
+      "curl_exit": 0,
+      "provider": [
+        "x-vercel-error: DEPLOYMENT_DISABLED"
+      ]
+    }
+  ],
+  "remaining": [
+    "The homepage returned HTTP 402 with DEPLOYMENT_DISABLED. Verify the project restriction with the hosting provider before promotion.",
+    "Install the published wheel in a fresh environment. Verify the public viewer uses synthetic read-only fixtures, and exercise real model adapters only with approved inputs.",
+    "Establish the coverage targets for the full product and its critical modules. Complete sustained load, supported-platform and recovery exercises on the release build.",
+    "Confirm CI and deployment provenance at the approved release revision."
+  ],
+  "steps": [
+    {
+      "name": "workflows",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "ready",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "install",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "lint",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "format",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "types",
+      "seconds": 6,
+      "exit_code": 0
+    },
+    {
+      "name": "py312",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "install311",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "py311",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "web-install",
+      "seconds": 7,
+      "exit_code": 0
+    },
+    {
+      "name": "lint-ui",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "types-ui",
+      "seconds": 3,
+      "exit_code": 0
+    },
+    {
+      "name": "chromium",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "demo-build",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "demo",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "viewer-build",
+      "seconds": 3,
+      "exit_code": 0
+    },
+    {
+      "name": "viewer",
+      "seconds": 4,
+      "exit_code": 0
+    },
+    {
+      "name": "offline",
+      "seconds": 3,
+      "exit_code": 0
+    },
+    {
+      "name": "ui-audit",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "distribution",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "consumer",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "install-wheel",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "entrypoint",
+      "seconds": 2,
+      "exit_code": 0
+    },
+    {
+      "name": "checksums",
+      "seconds": 0,
+      "exit_code": 0
+    },
+    {
+      "name": "replay-1",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "replay-2",
+      "seconds": 1,
+      "exit_code": 0
+    },
+    {
+      "name": "replay-3",
+      "seconds": 2,
+      "exit_code": 0
+    }
+  ],
+  "step_seconds": 54,
+  "observations": "46 tests per interpreter on Python 3.11 and 3.12 with PostgreSQL and SQLite. The viewer ran in demo, connected and offline modes.",
+  "test_counts": {},
+  "coverage_percent": {
+    "lines": 82.27,
+    "branches": 61.4,
+    "scope": "coverage.py on Python 3.12 with PostgreSQL. All 46 tests passed. 1,341 of 1,630 executable statements and 307 of 500 branches in src/undoom."
+  },
+  "performance_note": "The paired offline demo and restore checks took 0.82, 0.87 and 0.70 seconds in three pytest runs.",
+  "benchmark_samples_ns": {},
+  "artifact_sha256": {
+    "undoom-1.0.2-py3-none-any.whl": "f9df189ac2255daa1ac102fffd4da8c46613117897d79b03a97edc6c756d7145",
+    "undoom-1.0.2.tar.gz": "fa39c56105e1199d8d914867277c53d47567db1d756807bb8552df61792a8f4f"
+  },
+  "features": {
+    "total": 10,
+    "by_review": {
+      "local_evidence": 8,
+      "external_required": 2
+    }
+  },
+  "task_count": 10,
+  "runner_result_sha256": "da3d172e5cb224d67a315ed988c95c07322e77b90ca71c818c369badf26bbbcd",
+  "other_changes_since_run": []
+}

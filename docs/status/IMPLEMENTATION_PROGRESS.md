@@ -16,3 +16,7 @@
 - undoom-10 · 🛑 Broken · Verify read-only fixture navigation over HTTPS, confirm no writes or local API calls, and check the released wheel in a clean integration environment before announcing availability.
 
 The demo returned HTTP 402 DEPLOYMENT_DISABLED. Restore hosting with NEXT_PUBLIC_DEMO=1 and no live traces. See [verification](RELEASE_VERIFICATION.md).
+
+## Latest release evidence
+
+[Production readiness](PRODUCTION_READINESS.md) · [Feature matrix](FEATURE_TEST_MATRIX.md) · [Release checklist](RELEASE_CHECKLIST.md)

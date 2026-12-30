@@ -31,6 +31,8 @@ jobs:
       UNDOOM_TEST_POSTGRES: postgresql://undoom:undoom@localhost:5432/undoom
     steps:
       - uses: actions/checkout@v4
+      - name: Verify release evidence references
+        run: python3 scripts/check-release-evidence.py
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}

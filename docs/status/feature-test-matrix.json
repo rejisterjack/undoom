@@ -1,0 +1,195 @@
+[
+  {
+    "id": "undoom-001",
+    "feature": "Capture and import versioned trajectories",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/0",
+    "source_doc": "README.md § Import an OpenTelemetry trace",
+    "tasks": [
+      "undoom-01"
+    ],
+    "implementation": [
+      "src/undoom/capture/context.py",
+      "src/undoom/otel/import_trace.py"
+    ],
+    "verification": [
+      "tests/test_capture.py",
+      "tests/test_otel.py",
+      "tests/test_redact.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-002",
+    "feature": "Check SQLite and PostgreSQL round trips",
+    "phase": "Core",
+    "source": "docs/status/project-status.json#/1",
+    "source_doc": "README.md § Store",
+    "tasks": [
+      "undoom-02"
+    ],
+    "implementation": [
+      "src/undoom/store/sqlite.py",
+      "src/undoom/store/postgres.py"
+    ],
+    "verification": [
+      "tests/test_store.py",
+      "tests/test_backup.py",
+      "tests/test_postgres.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-003",
+    "feature": "Distinguish new tool errors from fixes",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/2",
+    "source_doc": "README.md § Replay one change",
+    "tasks": [
+      "undoom-03"
+    ],
+    "implementation": [
+      "src/undoom/replay/engine.py",
+      "src/undoom/replay/cassette.py"
+    ],
+    "verification": [
+      "tests/test_replay.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-004",
+    "feature": "Publish atomic regression cases with real assertions",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/3",
+    "source_doc": "README.md § Promote and test",
+    "tasks": [
+      "undoom-04"
+    ],
+    "implementation": [
+      "src/undoom/suite/promote.py",
+      "src/undoom/suite/files.py"
+    ],
+    "verification": [
+      "tests/test_suite.py",
+      "tests/test_demo.py",
+      "tests/test_cli.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-005",
+    "feature": "Fail invalid suites with machine-readable output",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/4",
+    "source_doc": "README.md § Promote and test",
+    "tasks": [
+      "undoom-05"
+    ],
+    "implementation": [
+      "src/undoom/suite/runner.py",
+      "src/undoom/suite/report.py"
+    ],
+    "verification": [
+      "tests/test_suite.py",
+      "tests/test_demo.py",
+      "tests/test_cli.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-006",
+    "feature": "Constrain the local viewer and demo",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/5",
+    "source_doc": "README.md § Local diff UI",
+    "tasks": [
+      "undoom-06"
+    ],
+    "implementation": [
+      "src/undoom/api.py",
+      "src/undoom/cli.py"
+    ],
+    "verification": [
+      "tests/test_api.py"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-007",
+    "feature": "Open exact records and recover from unavailable API",
+    "phase": "Workflow",
+    "source": "docs/status/project-status.json#/6",
+    "source_doc": "README.md § Local diff UI",
+    "tasks": [
+      "undoom-07"
+    ],
+    "implementation": [
+      "apps/ui/lib/data.ts",
+      "apps/ui/app/notice.tsx",
+      "apps/ui/app/diff/[id]/page.tsx"
+    ],
+    "verification": [
+      "apps/ui/e2e/demo.spec.ts",
+      "apps/ui/e2e/local.spec.ts",
+      "apps/ui/e2e/offline.spec.ts"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-008",
+    "feature": "Verify read-only demo and local promotion",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/7",
+    "source_doc": "README.md § Local diff UI",
+    "tasks": [
+      "undoom-08"
+    ],
+    "implementation": [
+      "apps/ui/playwright.config.ts",
+      ".github/workflows/ci.yml"
+    ],
+    "verification": [
+      "apps/ui/e2e/demo.spec.ts",
+      "apps/ui/e2e/local.spec.ts",
+      "apps/ui/e2e/offline.spec.ts"
+    ],
+    "status": "local_evidence"
+  },
+  {
+    "id": "undoom-009",
+    "feature": "Exercise the wheel and disconnected container",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/8",
+    "source_doc": "README.md § Offline demo",
+    "tasks": [
+      "undoom-09"
+    ],
+    "implementation": [
+      "pyproject.toml",
+      "docker/Dockerfile",
+      "docker/demo-entrypoint.sh"
+    ],
+    "verification": [
+      "scripts/verify-release.sh"
+    ],
+    "status": "external_required"
+  },
+  {
+    "id": "undoom-010",
+    "feature": "Restore the public site",
+    "phase": "Release",
+    "source": "docs/status/project-status.json#/9",
+    "source_doc": "README.md",
+    "tasks": [
+      "undoom-10"
+    ],
+    "implementation": [
+      "README.md"
+    ],
+    "verification": [
+      "scripts/verify-release.sh"
+    ],
+    "status": "external_required"
+  }
+]
