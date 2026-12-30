@@ -62,7 +62,7 @@
 | Open exact records and recover from unavailable API | Workflow | ✅ Done | `apps/ui/lib/data.ts:8`, `apps/ui/app/notice.tsx:3`, `apps/ui/app/diff/[id]/page.tsx:11`, `apps/ui/e2e/offline.spec.ts:1` | Local criteria passed |
 | Verify read-only demo and local promotion | Release | ✅ Done | `apps/ui/playwright.config.ts:13`, `apps/ui/e2e/demo.spec.ts:1`, `apps/ui/e2e/local.spec.ts:1`, `.github/workflows/ci.yml:1` | Local criteria passed |
 | Exercise the wheel and disconnected container | Release | ✅ Done | `pyproject.toml:1`, `docker/Dockerfile:1`, `docker/demo-entrypoint.sh:2` | Local criteria passed |
-| Restore the public site | Release | 🛑 Broken | `README.md:195`, `curl -sS -D - -o /dev/null https://undoom.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The demo returned HTTP 402 DEPLOYMENT_DISABLED. Restore hosting with NEXT_PUBLIC_DEMO=1 and no live traces. |
+| Restore the public site | Release | 🛑 Broken | `README.md:197`, `curl -sS -D - -o /dev/null https://undoom.rejisterjack.com/ → HTTP 402, x-vercel-error DEPLOYMENT_DISABLED` | The demo returned HTTP 402 DEPLOYMENT_DISABLED. Restore hosting with NEXT_PUBLIC_DEMO=1 and no live traces. |
 
 ## 6. Completion summary
 

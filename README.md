@@ -2,6 +2,8 @@
 
 Turn a production agent failure into a regression test that runs on every change.
 
+[Get started](#install) · [Contribute](CONTRIBUTING.md) · [Get help](SUPPORT.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
 Observability shows that a tool-calling agent failed. An eval platform scores a dataset. Undoom does the step after that: replay the failed run with one change, mock the tools from the recording, and promote a fixed replay into a test your CI can run. It is not a monitor, and it is not a general benchmark suite.
 
 Undoom sits next to [Keywarden](https://github.com/rejisterjack/keywarden) (what an agent is allowed to do) and [Boxwren](https://github.com/rejisterjack/boxwren) (where untrusted code runs). Use those when the question is permission or isolation. Use Undoom when the question is whether a known failure can come back.
@@ -83,9 +85,9 @@ with undoom.run(name="ticket-1042") as recorder:
 You can record a model call and a tool yourself when you are not on those SDKs. `recorder.record_model(...)` and `with recorder.tool(name, arguments) as handle: handle.record(result)` are the contract. Adapters are thin callers of that API.
 
 ```bash
-undoom runs list
-undoom runs show <run-id>
-undoom runs fail <run-id> --reason "refunded without an explicit request" --unexpected-tool refund_order
+undoom runs list  # Set RUN_ID to the capture you want to inspect.
+undoom runs show "${RUN_ID:?Set RUN_ID first}"
+undoom runs fail "${RUN_ID:?Set RUN_ID first}" --reason "refunded without an explicit request" --unexpected-tool refund_order
 ```
 
 ## Import an OpenTelemetry trace
@@ -94,7 +96,7 @@ When a stack already exports GenAI spans, you can turn one OTLP/JSON document in
 
 ```bash
 undoom import trace.json --agent support --name ticket-1042
-undoom import trace.json --trace-id <id>   # required when the file holds more than one trace
+undoom import trace.json --trace-id "${TRACE_ID:?Set TRACE_ID first}"   # required when the file holds more than one trace
 ```
 
 The importer only accepts tool spans that include both `gen_ai.tool.call.arguments` and a result or error. GenAI conventions mark those fields as opt-in; a span that omits them cannot fill a cassette, so Undoom refuses the import instead of inventing values. Mark the failure afterward with `undoom runs fail` the same way you would for a native capture.
@@ -102,9 +104,9 @@ The importer only accepts tool spans that include both `gen_ai.tool.call.argumen
 ## Replay one change
 
 ```bash
-undoom replay <run-id> --prompt-file prompts/support.txt
-undoom replay <run-id> --model gpt-4.1-mini
-undoom replay <run-id> --tool lookup_order=myapp.tools:lookup_order
+undoom replay "${RUN_ID:?Set RUN_ID first}" --prompt-file prompts/support.txt
+undoom replay "${RUN_ID:?Set RUN_ID first}" --model gpt-4.1-mini
+undoom replay "${RUN_ID:?Set RUN_ID first}" --tool lookup_order=myapp.tools:lookup_order
 ```
 
 A command that sets more than one of prompt, model, and tool is rejected. The replay id and verdict are printed. Verdicts:
@@ -121,8 +123,8 @@ Final assistant text is shown for comparison. It is not the pass/fail check.
 ## Promote and test
 
 ```bash
-undoom promote <replay-id> --name no-unsolicited-refund
-undoom promote <replay-id> --name exact-tool-sequence --expect-tools
+undoom promote "${REPLAY_ID:?Set REPLAY_ID first}" --name no-unsolicited-refund
+undoom promote "${REPLAY_ID:?Set REPLAY_ID first}" --name exact-tool-sequence --expect-tools
 undoom test
 undoom test --format junit
 ```
@@ -192,7 +194,7 @@ npm ci
 NEXT_PUBLIC_UNDOOM_API=http://127.0.0.1:8787 npm run dev
 ```
 
-The hosted demo at [undoom.rejisterjack.com](https://undoom.rejisterjack.com) is the same UI built with `NEXT_PUBLIC_DEMO=1`. It reads committed synthetic fixtures only. There is no write API and no customer data on that deployment. On Vercel, set the project root to `apps/ui` and `NEXT_PUBLIC_DEMO` to `1`.
+The demo configuration for [undoom.rejisterjack.com](https://undoom.rejisterjack.com) uses the same UI built with `NEXT_PUBLIC_DEMO=1`. It reads committed synthetic fixtures only. It needs no write API or customer data. On Vercel, set the project root to `apps/ui` and `NEXT_PUBLIC_DEMO` to `1`.
 
 ## Store
 
@@ -221,8 +223,16 @@ uv run pytest
 
 Workflows run only on a push to `main`. A pull request, any other branch, a tag push, a schedule, and a manual run do not start CI or CD. The only deploy target is production.
 
-A production publish to PyPI runs on that same push when the commit subject starts with `release: v` and a version (`release: v1.2.3`). Any other push to `main` runs checks only. Pushing a tag does not start a workflow. The example above is the same rule for a repository that copies it.
+The [publication job](.github/workflows/publish.yml) requires Python and viewer checks to pass on the same commit. The release tag must match the package version in `pyproject.toml`. A production publish to PyPI runs on that same push when the commit subject starts with `release: v` and a version (`release: v1.2.3`). Any other push to `main` runs checks only. Pushing a tag does not start a workflow. The example above is the same rule for a repository that copies it.
 
 ## What this is not
 
 Undoom does not replace production monitoring. It does not decide which tools an agent may call, and it does not sandbox code. Those are Keywarden and Boxwren. It is not a place to host a general LLM benchmark. The architecture note in [ARCHITECTURE.md](ARCHITECTURE.md) is the longer version of that boundary.
+
+## Community
+
+[Report a bug](https://github.com/rejisterjack/undoom/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/rejisterjack/undoom/issues/new?template=feature_request.yml) · [Improve the docs](https://github.com/rejisterjack/undoom/issues/new?template=documentation.yml)
+
+Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). For sensitive findings, [report privately](https://github.com/rejisterjack/undoom/security/advisories/new).
+
+[Release verification](docs/status/RELEASE_VERIFICATION.md) · [Project status](docs/status/PROJECT_STATUS_REPORT.md) · [MIT](LICENSE)

@@ -1,0 +1,51 @@
+name: "Feature request"
+description: "Propose an improvement to a Undoom workflow."
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/rejisterjack/undoom/issues) first. This form is public.
+        Omit trace payloads, prompts, tool arguments, customer data, authorization values and unreviewed case files. [Report a vulnerability privately](https://github.com/rejisterjack/undoom/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area"
+      description: "Which part of Undoom is involved?"
+      options:
+        - "Capture"
+        - "Trace import"
+        - "Replay"
+        - "Regression suite"
+        - "Storage"
+        - "Diff viewer"
+        - "Other or unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem to solve"
+      description: "Who has this problem, and where does the current workflow break down?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed behavior"
+      description: "Describe the smallest useful change. A sample command, input and result or short user story helps."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "How to verify it"
+      description: "Which replay verdict, tool sequence or suite result would confirm success?"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives and compatibility"
+      description: "What workaround have you tried? Could this affect existing installations or stored data?"

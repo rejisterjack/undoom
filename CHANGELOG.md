@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- The demo UI uses Next.js 16.4.6, the release that addresses the published security advisory.
+- Gate PyPI publication on the package version and the Python and viewer suites.
+- Added structured issue forms and a private security reporting route.
+
+- Duplicate protection, explicit assertion checks, CLI error reporting and browser coverage for demo, local and offline modes.
+- Updated the viewer to Next.js 16.5.3 and added production tests for demo, local and offline operation.
 
 ## 1.0.2
 

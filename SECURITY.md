@@ -1,5 +1,7 @@
 # Security
 
+[Report a vulnerability privately](https://github.com/rejisterjack/undoom/security/advisories/new). Keep details out of public issues, discussions and pull requests.
+
 Undoom stores prompts, tool arguments, and tool results. Those payloads often contain customer data and sometimes contain credentials that were passed through a tool call.
 
 ## What the library does
@@ -22,4 +24,4 @@ You can add regexes with `undoom.configure(redact_patterns=[...])`. Redaction is
 
 ## Reporting
 
-Open a private security advisory on [github.com/rejisterjack/undoom](https://github.com/rejisterjack/undoom) or email rejisterjack@gmail.com. Please include the version and a description of the data that was stored. Do not include a live customer trace in a public issue.
+Use the private report link above or email rejisterjack@gmail.com. Please include the version and a description of the data that was stored. Do not include a live customer trace in a public issue.
